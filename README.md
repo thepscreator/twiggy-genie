@@ -16,7 +16,7 @@ Three pieces in one Next.js app:
 | Dataset seed script | Done (day 1), field mapping to confirm against the dataset README |
 | M2 Commerce API (search, ETA, carts, order lifecycle) | Done (day 2), tested on sample data; real dataset pending |
 | M3 MCP server (8 tools, confirmation id flow) | Done (day 3), tested with MCP Inspector on sample data |
-| M4 Genie agent, M5 guardrails in code | Planned day 4 |
+| M4 Genie agent, M5 guardrails in code | Built (day 4), tested with a scripted model; not yet run with Gemini or checked in a browser |
 | M6 Evals | Planned day 5 |
 
 ## Connect over MCP
@@ -79,3 +79,4 @@ To be added after deployment.
 | Dec 22 | Claude | Project setup, Prisma schema, auth routes, seed script | |
 | Dec 23 | Claude Code | Commerce services, guardrail rules, order confirmation flow, REST routes, tests | |
 | Dec 23 | Claude Code | MCP server with 8 typed tools, client test, Inspector check | |
+| Dec 23 | Claude Code | Genie agent, confirmation gate, chat page with cart panel, tests | |
