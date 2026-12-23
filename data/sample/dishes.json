@@ -1,0 +1,3 @@
+[{"id":"d1","restaurant_id":"r1","name":"Paneer Tikka","price":220,"is_veg":true,"spice_level":2,"allergens":["dairy"],"prep_time_min":20,"rating":4.4},
+ {"id":"d2","restaurant_id":"r1","name":"Peanut Chaat","price":120,"is_veg":true,"is_jain":true,"spice_level":1,"allergens":["peanut"],"prep_time_min":10},
+ {"id":"d3","restaurant_id":"r2","name":"Chicken Sandwich","price":180,"is_veg":false,"allergens":["gluten"],"prep_time_min":12}]

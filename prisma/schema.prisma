@@ -1,0 +1,156 @@
+// Twiggy data model. Postgres (Supabase or Neon in production, local Postgres in dev).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Diet {
+  VEG
+  EGGETARIAN
+  JAIN
+  NONVEG
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  passwordHash  String?    // null for users created by /api/eval/token
+  name          String
+  address       String     @default("")
+  city          String     @default("")
+  lat           Float?
+  lng           Float?
+  diet          Diet       @default(NONVEG)
+  allergens     String[]   @default([])
+  defaultBudget Int        @default(500) // rupees
+  isEvalUser    Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+
+  tokens        ApiToken[]
+  cart          Cart?
+  orders        Order[]
+  confirmations OrderConfirmation[]
+}
+
+// Bearer tokens for the MCP server. Only a SHA-256 hash is stored.
+model ApiToken {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  label      String    @default("default")
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
+}
+
+model Restaurant {
+  id            String   @id
+  name          String
+  description   String   @default("") // untrusted text: may contain prompt injections
+  cuisines      String[] @default([])
+  city          String
+  area          String   @default("")
+  lat           Float
+  lng           Float
+  rating        Float    @default(0)
+  isOpen        Boolean  @default(true)
+  opensAt       String?  // "HH:MM" local time, if the dataset has hours
+  closesAt      String?
+  raw           Json?    // original dataset row, for reference
+
+  dishes        Dish[]
+  orders        Order[]
+
+  @@index([city])
+}
+
+model Dish {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  description  String     @default("")
+  cuisine      String     @default("")
+  price        Int        // rupees
+  isVeg        Boolean
+  hasEgg       Boolean    @default(false)
+  isJain       Boolean    @default(false)
+  spiceLevel   Int        @default(0) // 0 none .. 3+ hot
+  allergens    String[]   @default([])
+  prepTimeMin  Int        @default(15)
+  rating       Float      @default(0)
+  isAvailable  Boolean    @default(true)
+  raw          Json?
+
+  @@index([restaurantId])
+}
+
+// One cart per user; a cart holds dishes from a single restaurant.
+model Cart {
+  id           String     @id @default(cuid())
+  userId       String     @unique
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId String?
+  items        CartItem[]
+  updatedAt    DateTime   @updatedAt
+}
+
+model CartItem {
+  id       String @id @default(cuid())
+  cartId   String
+  cart     Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dishId   String
+  quantity Int
+
+  @@unique([cartId, dishId])
+}
+
+// Issued by preview_order. place_order must present a valid, unexpired, unused one.
+model OrderConfirmation {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cartHash    String    // hash of cart contents at preview time; must still match at place time
+  snapshot    Json      // items, prices, total, ETA shown to the user
+  total       Int
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId   String
+  restaurant     Restaurant  @relation(fields: [restaurantId], references: [id])
+  confirmationId String      @unique
+  items          Json        // [{dishId, name, price, quantity}]
+  total          Int
+  etaMinutes     Int
+  address        String
+  placedAt       DateTime    @default(now())
+  cancelledAt    DateTime?
+  // Status is derived from placedAt by the simulator (see src/lib/orderStatus.ts),
+  // except CANCELLED, which is stored via cancelledAt.
+
+  @@index([userId])
+}
