@@ -14,7 +14,7 @@ Three pieces in one Next.js app:
 | M1 Auth and profile (sign up, log in, diet, allergens, budget, address) | Done (day 1) |
 | Test token endpoint `POST /api/eval/token` | Done (day 1) |
 | Dataset seed script | Done (day 1), field mapping to confirm against the dataset README |
-| M2 Commerce API (search, ETA, carts, order lifecycle) | Planned day 2 |
+| M2 Commerce API (search, ETA, carts, order lifecycle) | Done (day 2), tested on sample data; real dataset pending |
 | M3 MCP server (8 tools, confirmation id flow) | Planned day 3 |
 | M4 Genie agent, M5 guardrails in code | Planned day 4 |
 | M6 Evals | Planned day 5 |
@@ -28,6 +28,21 @@ npx prisma migrate deploy
 npm run db:seed -- data/dataset   # folder with restaurants.json and dishes.json
 npm run dev
 ```
+
+## Commerce API
+
+All routes need a session cookie or `Authorization: Bearer <token>`.
+
+| Route | Does |
+|---|---|
+| `GET /api/restaurants` | Search: `query`, `cuisine`, `vegOnly`, `maxPrice`, `minRating`, `maxEtaMinutes` |
+| `GET /api/restaurants/:id/menu` | Dishes safe for your diet and allergies |
+| `GET /api/cart`, `POST /api/cart` | View cart; add `{dishId, quantity, replaceCart}` |
+| `POST /api/orders/preview` | Summary and a confirmation id (valid 5 minutes) |
+| `POST /api/orders` | Place with `{confirmationId, confirmLargeOrder}` |
+| `GET /api/orders/:id`, `POST /api/orders/:id/cancel` | Track; cancel before cooking starts |
+
+`npm test` runs the rule tests, plus the order flow tests when `DATABASE_URL` points to a local database.
 
 ## Getting a test token
 
@@ -49,3 +64,4 @@ To be added after deployment.
 | Date | Tool | What it helped with | What I checked or changed |
 |---|---|---|---|
 | Dec 22 | Claude | Project setup, Prisma schema, auth routes, seed script | |
+| Dec 23 | Claude Code | Commerce services, guardrail rules, order confirmation flow, REST routes, tests | |
