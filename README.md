@@ -15,9 +15,22 @@ Three pieces in one Next.js app:
 | Test token endpoint `POST /api/eval/token` | Done (day 1) |
 | Dataset seed script | Done (day 1), field mapping to confirm against the dataset README |
 | M2 Commerce API (search, ETA, carts, order lifecycle) | Done (day 2), tested on sample data; real dataset pending |
-| M3 MCP server (8 tools, confirmation id flow) | Planned day 3 |
+| M3 MCP server (8 tools, confirmation id flow) | Done (day 3), tested with MCP Inspector on sample data |
 | M4 Genie agent, M5 guardrails in code | Planned day 4 |
 | M6 Evals | Planned day 5 |
+
+## Connect over MCP
+
+Endpoint: `https://<your-app>/mcp` (Streamable HTTP, `Authorization: Bearer <token>`).
+
+Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+
+MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector --cli https://<your-app>/mcp --transport http \
+  --header "Authorization: Bearer <token>" --method tools/list
+```
 
 ## Run locally
 
@@ -65,3 +78,4 @@ To be added after deployment.
 |---|---|---|---|
 | Dec 22 | Claude | Project setup, Prisma schema, auth routes, seed script | |
 | Dec 23 | Claude Code | Commerce services, guardrail rules, order confirmation flow, REST routes, tests | |
+| Dec 23 | Claude Code | MCP server with 8 typed tools, client test, Inspector check | |
