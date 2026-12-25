@@ -3,7 +3,7 @@
 import { google } from "@ai-sdk/google";
 import { createMCPClient } from "@ai-sdk/mcp";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { convertToModelMessages, isStepCount, streamText, type LanguageModel, type ToolSet, type UIMessage } from "ai";
+import { convertToModelMessages, isStepCount, streamText, wrapLanguageModel, type LanguageModel, type ToolSet, type UIMessage } from "ai";
 import { viewCart } from "./cart";
 import { requireUser } from "./catalog";
 import { checkPlaceOrder } from "./confirmGate";
@@ -11,8 +11,27 @@ import { prisma } from "./db";
 import { createMcpServer } from "./mcp";
 import { dietFromDb } from "./profile";
 
-export const MODEL_ID = process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const MODEL_ID = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+const FALLBACK_ID = "gemini-flash-latest";
 const MAX_STEPS = 10; // model calls per user message
+
+// Google sometimes answers "high demand". Rather than fail the order, try the other model.
+// The smaller model goes first: it replies in a second or two and was the one still available.
+const geminiWithFallback = () =>
+  wrapLanguageModel({
+    model: google(MODEL_ID),
+    middleware: {
+      specificationVersion: "v4",
+      wrapStream: async ({ doStream, params }) => {
+        try {
+          return await doStream();
+        } catch (e) {
+          console.warn(`${MODEL_ID} failed, using ${FALLBACK_ID}:`, (e as Error).message);
+          return google(FALLBACK_ID).doStream(params);
+        }
+      },
+    },
+  });
 
 function instructions(user: Awaited<ReturnType<typeof requireUser>>, cart: unknown) {
   return `You are Genie, Twiggy's food ordering assistant. Be brief and friendly. Prices are in rupees.
@@ -47,7 +66,7 @@ function askedAboutLargeOrder(history: UIMessage[], confirmationId: string) {
   );
 }
 
-export async function runGenie(userId: string, messages: UIMessage[], model: LanguageModel = google(MODEL_ID)) {
+export async function runGenie(userId: string, messages: UIMessage[], model: LanguageModel = geminiWithFallback()) {
   const turnStartedAt = new Date();
   const user = await requireUser(userId);
 

@@ -84,8 +84,15 @@ async function main() {
   if (bad.length) console.warn(`${bad.length} restaurants missing id/city/location; check field mapping`);
 
   // Re-seeding replaces catalogue data only; users, carts and orders stay.
-  await prisma.$transaction([prisma.dish.deleteMany(), prisma.restaurant.deleteMany()]);
-  await prisma.restaurant.createMany({ data: restaurants });
+  // Restaurants are updated in place because past orders point to them.
+  await prisma.dish.deleteMany();
+  for (const r of restaurants) {
+    await prisma.restaurant.upsert({ where: { id: r.id }, create: r, update: r });
+  }
+  // Drop restaurants that left the dataset, unless someone has ordered from them.
+  await prisma.restaurant.deleteMany({
+    where: { id: { notIn: restaurants.map((r) => r.id) }, orders: { none: {} } },
+  });
   await prisma.dish.createMany({ data: dishes, skipDuplicates: true });
 
   // City centres for eval users: mean of restaurant coordinates per city.
