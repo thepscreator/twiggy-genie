@@ -40,6 +40,11 @@ export async function searchRestaurants(userId: string, input: SearchInput) {
     include: { dishes: { where: { isAvailable: true } } },
   });
 
+  // Tell an agent why, so it does not keep searching with other words.
+  if (!restaurants.length) {
+    throw new AppError("city_not_covered", `Twiggy has no restaurants in ${user.city} yet.`, 404);
+  }
+
   const q = f.query?.toLowerCase();
   const cuisine = f.cuisine?.toLowerCase();
 

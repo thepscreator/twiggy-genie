@@ -54,6 +54,18 @@ describe.skipIf(!local)("order flow", () => {
     await expect(addToCart(userId, { dishId: "t_shut" })).rejects.toEqual(code("restaurant_closed"));
   });
 
+  it("handles two adds at the same moment, as an agent does", async () => {
+    await Promise.all([addToCart(userId, { dishId: "t_paneer" }), addToCart(userId, { dishId: "t_paneer" })]);
+    expect((await viewCart(userId)).items[0].quantity).toBe(2);
+    await addToCart(userId, { dishId: "t_paneer", quantity: -2 });
+  });
+
+  it("says so when the city has no restaurants", async () => {
+    await expect(searchRestaurants(otherId, { query: "x" })).resolves.toEqual([]);
+    await prisma.user.update({ where: { id: otherId }, data: { city: "Nowhere" } });
+    await expect(searchRestaurants(otherId, {})).rejects.toEqual(code("city_not_covered"));
+  });
+
   it("refuses a made-up id, a changed cart and another user's id", async () => {
     await expect(placeOrder(userId, "made-up")).rejects.toEqual(code("invalid_confirmation"));
     await addToCart(userId, { dishId: "t_paneer" });

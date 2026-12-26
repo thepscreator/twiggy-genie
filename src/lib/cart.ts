@@ -61,10 +61,12 @@ export async function addToCart(userId: string, input: z.input<typeof addToCartS
     }
   }
 
+  // An agent can call this several times at once. Make sure the cart row exists, then lock it,
+  // so the calls run one after another instead of overwriting each other.
+  await prisma.cart.createMany({ data: [{ userId }], skipDuplicates: true });
   await prisma.$transaction(async (tx) => {
-    const cart = await tx.cart.upsert({
-      where: { userId }, create: { userId }, update: {}, include: { items: true },
-    });
+    await tx.$queryRaw`SELECT id FROM "Cart" WHERE "userId" = ${userId} FOR UPDATE`;
+    const cart = await tx.cart.findUniqueOrThrow({ where: { userId }, include: { items: true } });
     if (quantity > 0 && cart.items.length && cart.restaurantId !== dish.restaurantId) {
       if (!replaceCart) {
         throw new AppError("different_restaurant", "Your cart has items from another restaurant.", 409);
