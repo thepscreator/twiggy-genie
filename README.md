@@ -98,7 +98,9 @@ one question for a vague request, and acts without asking when the request names
 
 ## Test logins
 
-To be added after deployment.
+Public demo account on the live site: `demo@twiggy.test` / `twiggy-demo-2026`
+(vegetarian, peanut allergy, Bengaluru, budget Rs 500). It is shared, so its cart may not be empty.
+`npx tsx --env-file=.env scripts/demo-user.ts` creates or resets it.
 
 ## AI usage log
 
