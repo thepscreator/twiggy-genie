@@ -9,6 +9,8 @@ Three pieces in one Next.js app:
 
 Live: https://twiggy-genie-eosin-delta.vercel.app (MCP at `/mcp`). It currently holds sample data only.
 
+Design notes: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Feature status
 
 | Area | Status |
@@ -84,3 +86,4 @@ To be added after deployment.
 | Dec 23 | Claude Code | Genie agent, confirmation gate, chat page with cart panel, tests | |
 | Dec 26 | Claude Code | Live Gemini test, model fallback for overload errors, safe re-seeding | |
 | Dec 26 | Claude Code | Supabase and Vercel setup, row level security, live MCP checks | |
+| Dec 26 | Claude Code | ARCHITECTURE.md, daily database ping | |
