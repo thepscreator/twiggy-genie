@@ -8,11 +8,14 @@ import { AppError } from "./errors";
 import { dishViolation } from "./guardrails";
 
 export const searchSchema = z.object({
-  query: z.string().trim().max(80).optional().describe("Dish or restaurant name"),
-  cuisine: z.string().trim().max(40).optional(),
-  vegOnly: z.boolean().optional().describe("Only pure-vegetarian restaurants"),
+  query: z.string().trim().max(80).optional().describe("Part of a dish or restaurant name, e.g. biryani. Not a description like spicy or lunch"),
+  cuisine: z.string().trim().max(40).optional()
+    .describe("Biryani, Chinese, Desserts, Healthy, North Indian, Seafood, South Indian or Street Food"),
+  vegOnly: z.boolean().optional().describe("Only vegetarian dishes"),
   maxPrice: z.number().int().positive().optional().describe("Max price per dish, rupees"),
   minRating: z.number().min(0).max(5).optional(),
+  minSpice: z.number().int().min(0).max(5).optional().describe("Spicy food: use 3 or more"),
+  maxSpice: z.number().int().min(0).max(5).optional().describe("Mild food: use 2 or less"),
   maxEtaMinutes: z.number().int().positive().optional(),
   includeClosed: z.boolean().optional(),
   limit: z.number().int().min(1).max(20).default(8),
@@ -29,8 +32,6 @@ export const publicDish = (d: Dish) => ({
   dishId: d.id, name: d.name, price: d.price, isVeg: d.isVeg, isJain: d.isJain,
   spiceLevel: d.spiceLevel, allergens: d.allergens, prepTimeMin: d.prepTimeMin, rating: d.rating,
 });
-
-const average = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
 
 export async function searchRestaurants(userId: string, input: SearchInput) {
   const f = searchSchema.parse(input);
@@ -50,23 +51,27 @@ export async function searchRestaurants(userId: string, input: SearchInput) {
 
   const results = restaurants.flatMap((r) => {
     const open = isOpenNow(r);
-    const eta = etaMinutes(average(r.dishes.map((d) => d.prepTimeMin)), r, user);
     if (!open && !f.includeClosed) return [];
     if (f.minRating !== undefined && r.rating < f.minRating) return [];
-    if (f.maxEtaMinutes !== undefined && eta > f.maxEtaMinutes) return [];
-    if (f.vegOnly && r.dishes.some((d) => !d.isVeg || d.hasEgg)) return [];
     if (cuisine && !r.cuisines.includes(cuisine) && !r.dishes.some((d) => d.cuisine === cuisine)) return [];
 
     // Only dishes this user can safely eat count towards a match.
     let dishes = r.dishes.filter((d) => !dishViolation(d, user));
+    if (f.vegOnly) dishes = dishes.filter((d) => d.isVeg && !d.hasEgg);
+    if (f.maxEtaMinutes !== undefined) {
+      dishes = dishes.filter((d) => etaMinutes(d.prepTimeMin, r, user) <= f.maxEtaMinutes!);
+    }
     if (f.maxPrice !== undefined) dishes = dishes.filter((d) => d.price <= f.maxPrice!);
+    if (f.minSpice !== undefined) dishes = dishes.filter((d) => d.spiceLevel >= f.minSpice!);
+    if (f.maxSpice !== undefined) dishes = dishes.filter((d) => d.spiceLevel <= f.maxSpice!);
     if (q && !r.name.toLowerCase().includes(q)) dishes = dishes.filter((d) => d.name.toLowerCase().includes(q));
     if (!dishes.length) return [];
 
+    const top = dishes.sort((a, b) => b.rating - a.rating).slice(0, 3);
     return [{
       restaurantId: r.id, name: r.name, cuisines: r.cuisines, area: r.area, rating: r.rating,
-      isOpen: open, etaMinutes: eta,
-      matchingDishes: dishes.sort((a, b) => b.rating - a.rating).slice(0, 3).map(publicDish),
+      isOpen: open, etaMinutes: etaMinutes(Math.max(...top.map((d) => d.prepTimeMin)), r, user),
+      matchingDishes: top.map(publicDish),
     }];
   });
 

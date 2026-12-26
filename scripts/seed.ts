@@ -35,6 +35,7 @@ const list = (v: unknown): string[] =>
 const clean = (xs: string[]) => Array.from(new Set(xs.map((s) => s.trim().toLowerCase()).filter(Boolean)));
 
 function mapRestaurant(r: Row) {
+  const [opensAt, closesAt] = str(pick(r, "open_hours")).split("-"); // "10:00-23:00"
   const loc = (pick(r, "location") ?? {}) as Row;
   return {
     id: str(pick(r, "id", "restaurant_id")),
@@ -47,15 +48,15 @@ function mapRestaurant(r: Row) {
     lng: num(pick(r, "lng", "lon", "longitude") ?? loc.lng ?? loc.lon ?? loc.longitude),
     rating: num(pick(r, "rating")),
     isOpen: bool(pick(r, "is_open", "isOpen", "open"), true),
-    opensAt: (pick(r, "opens_at", "open_time") as string | undefined) ?? null,
-    closesAt: (pick(r, "closes_at", "close_time") as string | undefined) ?? null,
+    opensAt: opensAt || null,
+    closesAt: closesAt || null,
     raw: r as Prisma.InputJsonValue,
   };
 }
 
 function mapDish(d: Row) {
   const vegFlag = pick(d, "is_veg", "veg", "isVeg");
-  const type = str(pick(d, "type", "veg_type", "diet")).toLowerCase();
+  const type = str(pick(d, "veg_type", "type", "diet")).toLowerCase();
   const isVeg = vegFlag !== undefined ? bool(vegFlag) : type === "veg" || type === "vegetarian";
   return {
     id: str(pick(d, "id", "dish_id")),
@@ -69,7 +70,7 @@ function mapDish(d: Row) {
     isJain: bool(pick(d, "is_jain", "jain_friendly", "jain")),
     spiceLevel: num(pick(d, "spice_level", "spice")),
     allergens: clean(list(pick(d, "allergens"))),
-    prepTimeMin: Math.round(num(pick(d, "prep_time_min", "prep_time", "prep_time_mins"), 15)),
+    prepTimeMin: Math.round(num(pick(d, "prep_minutes", "prep_time_min", "prep_time", "prep_time_mins"), 15)),
     rating: num(pick(d, "rating")),
     isAvailable: bool(pick(d, "is_available", "available"), true),
     raw: d as Prisma.InputJsonValue,
@@ -85,6 +86,7 @@ async function main() {
 
   // Re-seeding replaces catalogue data only; users, carts and orders stay.
   // Restaurants are updated in place because past orders point to them.
+  await prisma.cartItem.deleteMany(); // carts would point at the old dishes
   await prisma.dish.deleteMany();
   for (const r of restaurants) {
     await prisma.restaurant.upsert({ where: { id: r.id }, create: r, update: r });

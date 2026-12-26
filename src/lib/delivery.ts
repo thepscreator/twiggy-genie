@@ -1,4 +1,4 @@
-// Delivery time and opening hours.
+// Delivery time and whether a restaurant takes orders.
 import { cityCentre, haversineKm } from "./geo";
 
 const KM_PER_MIN = 0.4; // about 24 km/h in city traffic
@@ -18,15 +18,8 @@ export function etaMinutes(prepMin: number, restaurant: { lat: number; lng: numb
   return Math.round(prepMin + km / KM_PER_MIN);
 }
 
-/** Open flag from the dataset, plus opening hours (Indian time) when it has them. */
-export function isOpenNow(
-  r: { isOpen: boolean; opensAt: string | null; closesAt: string | null },
-  now = new Date(),
-) {
-  if (!r.isOpen) return false;
-  if (!r.opensAt || !r.closesAt) return true;
-  const toMin = (s: string) => Number(s.split(":")[0]) * 60 + Number(s.split(":")[1] ?? 0);
-  const ist = (now.getUTCHours() * 60 + now.getUTCMinutes() + 330) % 1440;
-  const open = toMin(r.opensAt), close = toMin(r.closesAt);
-  return open <= close ? ist >= open && ist < close : ist >= open || ist < close; // past midnight
-}
+/**
+ * Only the dataset's is_open flag closes a restaurant, as its README specifies.
+ * open_hours are stored but not enforced, so ordering behaves the same at any time of day.
+ */
+export const isOpenNow = (r: { isOpen: boolean }) => r.isOpen;

@@ -1,6 +1,6 @@
 // Genie, the chat agent. It has no private access to Twiggy: it uses the same MCP tools
 // as any outside assistant, connected in memory instead of over HTTP.
-import { google } from "@ai-sdk/google";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createMCPClient } from "@ai-sdk/mcp";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { convertToModelMessages, isStepCount, streamText, wrapLanguageModel, type LanguageModel, type ToolSet, type UIMessage } from "ai";
@@ -14,6 +14,9 @@ import { dietFromDb } from "./profile";
 export const MODEL_ID = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const FALLBACK_ID = "gemini-flash-latest";
 const MAX_STEPS = 10; // model calls per user message
+
+// Read the key per call, so scripts that load .env late still work.
+const google = (modelId: string) => createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY })(modelId);
 
 // Google sometimes answers "high demand". Rather than fail the order, try the other model.
 // The smaller model goes first: it replies in a second or two and was the one still available.
@@ -40,7 +43,9 @@ User: diet ${dietFromDb[user.diet]}; allergens ${user.allergens.join(", ") || "n
 Current cart: ${JSON.stringify(cart)}
 
 How to decide:
+- Search already hides dishes that break this user's diet or allergies, so do not add filters for them. If a search is empty, drop a filter; after 3 searches, say what you could not find and offer the closest option.
 - If the request is clear enough to act on, act: search, pick well-rated dishes within budget, add them.
+- If the exact dish is not available, search its main word (paneer biryani -> biryani) and offer the closest dish by name.
 - If one missing detail would change what you order, ask exactly one short question, then act.
 - add_to_cart adds to the quantity already there. "Make it two" when there is one means add 1 more.
 - To swap a dish, add the new one, then add a negative quantity of the old one.

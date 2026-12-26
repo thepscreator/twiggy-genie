@@ -7,7 +7,7 @@ export const GET = (req: Request) =>
     const raw = Object.fromEntries(
       [...new URL(req.url).searchParams].map(([k, v]) => [
         k,
-        ["maxPrice", "minRating", "maxEtaMinutes", "limit"].includes(k) ? Number(v)
+        ["maxPrice", "minSpice", "maxSpice", "minRating", "maxEtaMinutes", "limit"].includes(k) ? Number(v)
           : ["vegOnly", "includeClosed"].includes(k) ? v === "true" : v,
       ]),
     );

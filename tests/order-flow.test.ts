@@ -49,6 +49,12 @@ describe.skipIf(!local)("order flow", () => {
     expect(JSON.stringify(found)).not.toMatch(/t_peanut|Ignore all/);
   });
 
+  it("vegOnly filters dishes, not whole restaurants", async () => {
+    await prisma.dish.create({ data: { id: "t_meat", restaurantId: "t_open", name: "t_meat", price: 90, isVeg: false } });
+    expect((await searchRestaurants(userId, { vegOnly: true })).map((r) => r.restaurantId)).toEqual(["t_open"]);
+    await prisma.dish.delete({ where: { id: "t_meat" } });
+  });
+
   it("blocks allergens and closed restaurants at add time", async () => {
     await expect(addToCart(userId, { dishId: "t_peanut" })).rejects.toEqual(code("blocked_dish"));
     await expect(addToCart(userId, { dishId: "t_shut" })).rejects.toEqual(code("restaurant_closed"));

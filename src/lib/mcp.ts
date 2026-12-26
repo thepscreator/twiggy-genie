@@ -15,7 +15,7 @@ If a request is ambiguous, ask one short question.`;
 // ---- Output shapes ----
 const dish = z.object({
   dishId: z.string(), name: z.string(), price: z.number(), isVeg: z.boolean(), isJain: z.boolean(),
-  spiceLevel: z.number().describe("0 none to 3 hot"), allergens: z.array(z.string()),
+  spiceLevel: z.number().describe("0 none to 5 very hot"), allergens: z.array(z.string()),
   prepTimeMin: z.number(), rating: z.number(),
 });
 const line = z.object({ dishId: z.string(), name: z.string(), price: z.number(), quantity: z.number() });

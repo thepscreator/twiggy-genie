@@ -10,15 +10,17 @@ type DishFacts = {
 // Different spellings of the same allergen.
 const ALIASES: Record<string, string[]> = {
   milk: ["dairy"], lactose: ["dairy"], wheat: ["gluten"], peanuts: ["peanut"], groundnut: ["peanut"],
-  eggs: ["egg"], soya: ["soy"], sesame: ["sesame"],
+  eggs: ["egg"], soya: ["soy"],
+  seafood: ["shellfish"], prawn: ["shellfish"], shrimp: ["shellfish"], crab: ["shellfish"],
   nut: ["peanut", "tree nut", "cashew", "almond", "walnut", "pistachio"],
   nuts: ["peanut", "tree nut", "cashew", "almond", "walnut", "pistachio", "nut"],
   "tree nut": ["cashew", "almond", "walnut", "pistachio", "nut"],
 };
 
 const expand = (a: string) => {
-  const key = a.trim().toLowerCase();
-  return [key, key.replace(/s$/, ""), ...(ALIASES[key] ?? [])];
+  const key = a.trim().toLowerCase().replace(/[_-]+/g, " "); // "tree_nut" = "tree nut"
+  const one = key.replace(/s$/, "");
+  return [key, one, ...(ALIASES[key] ?? ALIASES[one] ?? [])];
 };
 
 const MEAT = /\b(chicken|mutton|lamb|fish|prawn|shrimp|crab|beef|pork|bacon|ham|meat|keema|pepperoni|salami)\b/i;

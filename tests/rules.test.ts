@@ -10,6 +10,8 @@ describe("guardrails", () => {
   it("blocks allergens, including other spellings", () => {
     expect(dishViolation(dish, user("VEG", ["milk"]))).toMatch("allergen");
     expect(dishViolation({ ...dish, allergens: ["peanut"] }, user("VEG", ["nuts"]))).toMatch("allergen");
+    expect(dishViolation({ ...dish, allergens: ["tree_nut"] }, user("VEG", ["nuts"]))).toMatch("allergen");
+    expect(dishViolation({ ...dish, allergens: ["shellfish"] }, user("NONVEG", ["prawns"]))).toMatch("allergen");
     expect(dishViolation({ ...dish, allergens: [], hasEgg: true }, user("NONVEG", ["eggs"]))).toMatch("allergen");
   });
   it("enforces each diet", () => {
@@ -29,11 +31,8 @@ describe("delivery", () => {
     expect(etaMinutes(20, here, here)).toBe(20);
     expect(etaMinutes(20, { lat: 13.0, lng: 77.59 }, here)).toBeGreaterThan(25);
   });
-  it("respects the closed flag and hours past midnight (IST)", () => {
-    const late = { isOpen: true, opensAt: "18:00", closesAt: "02:00" };
-    expect(isOpenNow({ ...late, isOpen: false })).toBe(false);
-    expect(isOpenNow(late, new Date("2026-12-23T19:30:00Z"))).toBe(true); // 01:00 IST
-    expect(isOpenNow(late, new Date("2026-12-23T06:30:00Z"))).toBe(false); // 12:00 IST
+  it("closes only restaurants flagged closed", () => {
+    expect([isOpenNow({ isOpen: true }), isOpenNow({ isOpen: false })]).toEqual([true, false]);
   });
 });
 
