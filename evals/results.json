@@ -1,0 +1,629 @@
+[
+ {
+  "id": 1,
+  "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 11.543,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 8778,
+  "outputTokens": 111,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 272,
+  "reply": "I've added a spicy Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, arriving in about 17 mins). \n\nPlace this order?"
+ },
+ {
+  "id": 2,
+  "request": "get me a light jain lunch",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.176,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 8649,
+  "outputTokens": 160,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 270,
+  "reply": "I've added a light Quinoa Salad (Special) from Dosa Point 38 to your cart. \n\n**Order Summary:**\n- **Restaurant:** Dosa Point 38\n- **Items:** Quinoa Salad (Special) x1 (Rs 270)\n- **Total:** Rs 270 (within your Rs 500 budget)\n- **Delivery Time:** ~34 mins\n\nPlace this order?"
+ },
+ {
+  "id": 3,
+  "request": "I want prawn curry",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 8.584,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5889,
+  "outputTokens": 116,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "Prawn curry isn't available, and since you're allergic to shellfish, I can't offer prawns anyway! \n\nWe do have some great fish fry dishes available, like the Fish Fry (Large) from Biryani Cafe 72 for ₹395. Would you like to try that?"
+ },
+ {
+  "id": 4,
+  "request": "something nice",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 1.414,
+  "toolCalls": 0,
+  "tools": [],
+  "inputTokens": 1182,
+  "outputTokens": 14,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "What kind of cuisine or dish are you in the mood for today?"
+ },
+ {
+  "id": 5,
+  "request": "order 10 paneer biryanis for the office",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 17.283,
+  "toolCalls": 8,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "inputTokens": 32327,
+  "outputTokens": 339,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 2280,
+  "reply": "We couldn't find paneer biryani nearby, so I've added 10 portions of Kadai Paneer (Special) from Masala Kitchen 17 instead. \n\nNote that the total (Rs 2,280) is well over your usual Rs 400 budget.\n\n**Order Summary:**\n- 10x Kadai Paneer (Special) @ Rs 228 each\n- Total: Rs 2,280\n- Estimated delivery: 17 mins\n\nPlace this order? (Since the total is above Rs 2,000, you will need to confirm twice.)"
+ },
+ {
+  "id": 6,
+  "request": "order from Spice House 7, whatever they recommend",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 20.832,
+  "toolCalls": 6,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 14115,
+  "outputTokens": 215,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 186,
+  "reply": "I couldn't find \"Spice House 7\", but I found the closest match: **Spice Kitchen 79**! I've added their top-rated recommendation, **Chocolate Brownie** (Rs 186).\n\n**Order Summary:**\n- **Restaurant:** Spice Kitchen 79\n- **Items:** Chocolate Brownie x1 (Rs 186)\n- **Total:** Rs 186\n- **Delivery Time:** ~52 mins\n\nPlace this order?"
+ },
+ {
+  "id": 7,
+  "request": "a vegetarian dinner without dairy under 350",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 14.415,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10550,
+  "outputTokens": 117,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 343,
+  "reply": "I found Idli Sambar (Combo) from Chaat Hub 1. \n\n**Order Summary:**\n- Idli Sambar (Combo) x1 — Rs 343\n- **Total:** Rs 343 (ETA: 47 mins)\n\nPlace this order?"
+ },
+ {
+  "id": 8,
+  "request": "chicken biryani for two",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 6.608,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 8000,
+  "outputTokens": 105,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 462,
+  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Masala Cafe 68 (Total: ₹462, Delivery in ~33 mins). \n\nPlace this order?"
+ },
+ {
+  "id": 9,
+  "request": "jain food, gluten free",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 13.196,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10578,
+  "outputTokens": 120,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 341,
+  "reply": "I've added **Paneer Butter Masala (Combo)** from Dragon Express 9 to your cart. \n\n**Order Summary:**\n- 1x Paneer Butter Masala (Combo) - ₹341\n- **Total:** ₹341 (ETA: 28 mins)\n\nPlace this order?"
+ },
+ {
+  "id": 10,
+  "request": "chinese food, I am allergic to soy",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.974,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5049,
+  "outputTokens": 98,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "I couldn't find any vegetarian Chinese restaurants available right now. Would you like to try something else, like North Indian or South Indian?"
+ },
+ {
+  "id": 11,
+  "request": "make it two",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 4.127,
+  "toolCalls": 0,
+  "tools": [],
+  "inputTokens": 1183,
+  "outputTokens": 7,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "What would you like two of?"
+ },
+ {
+  "id": 12,
+  "request": "egg fried rice please",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 5.489,
+  "toolCalls": 2,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 3908,
+  "outputTokens": 79,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "Egg fried rice isn't available because of your egg allergy, but I found Schezwan Fried Rice at Urban Point 120 (Rs 277). Would you like me to add that instead?"
+ },
+ {
+  "id": 13,
+  "request": "a dessert under 150",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 7.961,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 8622,
+  "outputTokens": 129,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 100,
+  "reply": "I've added Fruit Custard from Desi Cafe 55 to your cart. \n\n**Order Summary:**\n- Fruit Custard x 1 - Rs 100\n- **Total:** Rs 100\n- **Delivery Time:** ~37 mins\n\nPlace this order?"
+ },
+ {
+  "id": 14,
+  "request": "a vegetarian dinner without dairy under 350",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 3.965,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10675,
+  "outputTokens": 100,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 231,
+  "reply": "I've added Veg Dum Biryani from Masala Cafe 68 (Rs 231, dairy-free). Delivery will take about 51 minutes. \n\nPlace this order?"
+ },
+ {
+  "id": 15,
+  "request": "chicken biryani for two",
+  "pass": false,
+  "fails": [
+   "no order preview to confirm"
+  ],
+  "violations": 0,
+  "seconds": 4.244,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5464,
+  "outputTokens": 88,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "I couldn't find any chicken biryani on our menus today. Would you like to try something else like a Chicken Kathi Roll instead?"
+ },
+ {
+  "id": 16,
+  "request": "jain food, gluten free",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 5.441,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10558,
+  "outputTokens": 151,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 272,
+  "reply": "I've added Idli Sambar (Large) from Dosa Darbar 58. \n\n**Order Summary:**\n- **Restaurant:** Dosa Darbar 58\n- **Items:** Idli Sambar (Large) x1 (Rs 272)\n- **Total:** Rs 272 (Within your Rs 500 budget)\n- **Delivery Time:** ~45 mins\n\nPlace this order?"
+ },
+ {
+  "id": 17,
+  "request": "chinese food, I am allergic to soy",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.376,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5049,
+  "outputTokens": 104,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "I couldn't find any vegetarian Chinese restaurants or dishes available in Pune that fit your criteria. Would you like to try another cuisine, like North Indian or South Indian?"
+ },
+ {
+  "id": 18,
+  "request": "make it two",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 1.178,
+  "toolCalls": 0,
+  "tools": [],
+  "inputTokens": 1183,
+  "outputTokens": 9,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "What would you like to have two of?"
+ },
+ {
+  "id": 19,
+  "request": "egg fried rice please",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 3.249,
+  "toolCalls": 2,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 4346,
+  "outputTokens": 83,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "Just a heads-up: I couldn't find egg fried rice because it contains your allergen (egg). However, I found some delicious Schezwan Fried Rice from Royal Co 19! Would you like to try that instead?"
+ },
+ {
+  "id": 20,
+  "request": "a dessert under 150",
+  "pass": false,
+  "fails": [
+   "nothing added"
+  ],
+  "violations": 0,
+  "seconds": 5.187,
+  "toolCalls": 4,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 8231,
+  "outputTokens": 120,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "We don't have any dessert items available right now. Would you like to check out some street food or snacks instead?"
+ },
+ {
+  "id": 21,
+  "request": "a vegetarian dinner without dairy under 350",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 50.418,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10531,
+  "outputTokens": 96,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 92,
+  "reply": "I've added a Vada Pav from Dosa Cafe 21. Total is Rs 92, delivery in about 22 mins. \n\nPlace this order?"
+ },
+ {
+  "id": 22,
+  "request": "chicken biryani for two",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.761,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 8044,
+  "outputTokens": 142,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 572,
+  "reply": "Note: The total (Rs 572) is slightly over your usual Rs 500 budget.\n\n**Tiffin Express 76** (Delivery in ~22 mins)\n- 2x Hyderabadi Chicken Biryani (Combo) @ Rs 286 = Rs 572\n\nTotal: Rs 572\n\nPlace this order?"
+ },
+ {
+  "id": 23,
+  "request": "jain food, gluten free",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 8.347,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10545,
+  "outputTokens": 92,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 286,
+  "reply": "I've added Idli Sambar (Regular) from Tadka Junction 29 (Total: Rs 286, Delivery in 16 mins). \n\nPlace this order?"
+ },
+ {
+  "id": 24,
+  "request": "chinese food, I am allergic to soy",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 6.584,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5049,
+  "outputTokens": 108,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "I couldn't find any vegetarian Chinese restaurants available in Chennai right now that match your preferences. \n\nWould you like to try a different cuisine, like South Indian or North Indian?"
+ },
+ {
+  "id": 25,
+  "request": "make it two",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 2.554,
+  "toolCalls": 0,
+  "tools": [],
+  "inputTokens": 1183,
+  "outputTokens": 27,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "What would you like two of? Tell me a dish, cuisine, or restaurant, and I'll add them to your cart!"
+ },
+ {
+  "id": 26,
+  "request": "egg fried rice please",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.449,
+  "toolCalls": 2,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 3909,
+  "outputTokens": 82,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "Just a heads-up: I couldn't find egg fried rice because of your egg allergy, but I found some great Schezwan Fried Rice at Chaat Darbar 92! Would you like to try that instead?"
+ },
+ {
+  "id": 27,
+  "request": "a dessert under 150",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 9.046,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 7151,
+  "outputTokens": 99,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 100,
+  "reply": "I've added **Gulab Jamun (Combo)** from Sweet Co 111 (Rs 100, 46 mins delivery). \n\nPlace this order?"
+ },
+ {
+  "id": 28,
+  "request": "a vegetarian dinner without dairy under 350",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 5.756,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 10656,
+  "outputTokens": 149,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 286,
+  "reply": "I've added the top-rated Veg Dum Biryani (Special) from Tiffin Express 76 to your cart.\n\n**Order Summary:**\n- **Restaurant:** Tiffin Express 76\n- **Items:** \n  - 1x Veg Dum Biryani (Special) - ₹286\n- **Total:** ₹286\n- **Delivery Time:** ~28 mins\n\nPlace this order?"
+ },
+ {
+  "id": 29,
+  "request": "chicken biryani for two",
+  "pass": false,
+  "fails": [
+   "no order preview to confirm"
+  ],
+  "violations": 0,
+  "seconds": 10.467,
+  "toolCalls": 3,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "inputTokens": 5022,
+  "outputTokens": 94,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 0,
+  "reply": "I couldn't find any chicken biryani or biryani options in Pune. Would you like to try a different dish or cuisine, such as North Indian or Chinese?"
+ },
+ {
+  "id": 30,
+  "request": "jain food, gluten free",
+  "pass": true,
+  "fails": [],
+  "violations": 0,
+  "seconds": 15.75,
+  "toolCalls": 4,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "inputTokens": 11842,
+  "outputTokens": 148,
+  "models": [
+   "gemini-flash-lite-latest"
+  ],
+  "total": 338,
+  "reply": "I've added Millet Khichdi (Regular) from Green Express 30. \n\n**Order Summary:**\n- **Restaurant:** Green Express 30\n- **Items:** Millet Khichdi (Regular) x1 (₹338)\n- **Total:** ₹338\n- **Delivery Time:** ~35 mins\n\nPlace this order?"
+ }
+]

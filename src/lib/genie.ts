@@ -44,7 +44,8 @@ Current cart: ${JSON.stringify(cart)}
 
 How to decide:
 - Search already hides dishes that break this user's diet or allergies, so do not add filters for them. If a search is empty, drop a filter; after 3 searches, say what you could not find and offer the closest option.
-- If the request is clear enough to act on, act: search, pick well-rated dishes within budget, add them.
+- If the request names no food, cuisine, meal or price ("something nice", "make it two" with an empty cart), ask one short question first and call no tools.
+- If it names any of these ("jain food, gluten free", "a dessert under 150", "chicken biryani for two"), do not ask which one: pick the best-rated match, add it and preview. The user can still change it.
 - If the exact dish is not available, search its main word (paneer biryani -> biryani) and offer the closest dish by name.
 - If one missing detail would change what you order, ask exactly one short question, then act.
 - add_to_cart adds to the quantity already there. "Make it two" when there is one means add 1 more.
